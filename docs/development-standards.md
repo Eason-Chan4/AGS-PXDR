@@ -11,7 +11,7 @@
 | 适用范围 | AGS_PXDR 项目全体成员、外包/顾问、AI 辅助开发会话 |
 | 维护 | 技术负责人 |
 | 依据 | 《AGS_PXDR 项目计划书 V1.0》（2026-12-10） |
-| 关联文档 | `README.md`、`docs/api/`、`docs/adr/`、`CHANGELOG.md`（后续单独成稿） |
+| 关联文档 | `README.md`、`docs/api/`、`CHANGELOG.md`（后续单独成稿）；`docs/adr/`、`docs/security.md`、`docs/templates/`（已建立） |
 
 ## 0. 规范用语与修订记录
 
@@ -629,7 +629,7 @@ Figma: https://www.figma.com/file/...
 - 权限：医生/管理员越权、只读病例修改、未登录访问本地 API。
 - 桌面/本地服务：Electron IPC 白名单、CSP、远程内容、端口暴露、CORS。
 - 供应链：`pip-audit`、`pnpm audit`、gitleaks、许可证检查。
-- 清单：`docs/security/test-checklist.md`（后续建立）；G4/G5 前执行并留报告。
+- 清单：`docs/security/test-checklist.md`（已建立）；G4/G5 前执行并留报告。
 
 ### 6.8 测试数据管理
 
@@ -1015,18 +1015,18 @@ Figma: https://www.figma.com/file/...
 | 团队开发规范 | `docs/development-standards.md` | 本文件 | v0.1 | 技术负责人 |
 | README | `README.md` | 项目简介、快速开始、目录、链接 | 后续单独成稿 | 项目经理/技术负责人 |
 | API 文档 | `docs/api/` | OpenAPI、鉴权、错误码、示例 | 后续单独成稿 | 后端 |
-| ADR | `docs/adr/` | 架构/技术决策记录 | 后续单独成稿 | 技术负责人 |
+| ADR | `docs/adr/` | 架构/技术决策记录 | 已建立（ADR-0000–0010） | 技术负责人 |
 | CHANGELOG | `CHANGELOG.md` | 用户可见变更（Keep a Changelog） | 后续单独成稿 | 项目经理/技术负责人 |
 | 设计系统 | `docs/design/` | Figma 链接、令牌、组件映射、交付流程、figwright 排障 | 随 UI 建立 | UI 设计师 |
 | 环境手册 | `docs/environment.md` | Windows/WSL2/GPU/conda/Node/Figma 配置 | 随开发建立 | 后端/AI |
 | 测试文档 | `docs/testing.md`、`docs/reports/` | 策略、用例、黄金集、Gate 报告 | 随测试建立 | 测试 |
-| 安全文档 | `docs/security.md` | 基线、检查清单、事件响应 | 随开发建立 | 技术负责人 |
+| 安全文档 | `docs/security.md` | 基线、检查清单、事件响应 | 已建立 | 技术负责人 |
 | 运维手册 | `docs/runbook.md` | 启动/关闭/备份/恢复/排障 | 随演示版建立 | 后端/运维 |
 | 数据变更记录 | `docs/data-changes/` | 迁移/模板/模型/配置变更 | 随变更建立 | 变更人 |
 | 用户/演示文档 | `docs/user/` | 用户手册、演示脚本、演示病例 | G5 前 | 产品/项目经理 |
-| 模板 | `docs/templates/` | PR/issue/ADR/变更记录/测试报告模板 | 随流程建立 | 技术负责人 |
+| 模板 | `docs/templates/` | PR/issue、变更记录、测试报告、Gate、安全、风险、事件、设计交付、发布模板 | 已建立 | 技术负责人 |
 
-> README、API 文档、ADR、CHANGELOG 将在后续单独成稿；本规范只定义其归属、更新时机与质量要求，不代替其内容。
+> README、API 文档、CHANGELOG 将在后续单独成稿；ADR、安全文档与模板已建立（见 `docs/adr/`、`docs/security.md`、`docs/templates/`）。本规范只定义其归属、更新时机与质量要求，不代替其内容。
 
 ### 11.3 文档更新时机
 
@@ -1160,4 +1160,4 @@ pre-commit run --all-files
 
 ---
 
-**附注**：本规范与《AGS_PXDR 项目计划书 V1.0》配套使用。README、API 文档、ADR、CHANGELOG 将在后续单独成稿；在其建立前，相关要求以本规范第 11 章为准。
+**附注**：本规范与《AGS_PXDR 项目计划书 V1.0》配套使用。README、API 文档、CHANGELOG 将在后续单独成稿；ADR、安全文档与模板已建立。相关要求以本规范第 11 章为准。
