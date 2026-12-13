@@ -1,0 +1,108 @@
+# AGS-PXDR CODEOWNERS
+#
+# 作用：为 main 分支的 "Require review from Code Owners" 提供模块 owner。
+# 规则：GitHub 采用“最后匹配的模式优先”，因此本文件从通用到具体排列。
+# 前提：owner 必须是仓库协作者且具有 Write 权限，否则 GitHub 无法请求其评审。
+#
+# 角色对应：
+#   @Eason-Chan4    项目经理 / 技术负责人 / 测试
+#   @crownmoch      UI 设计师
+#   @shuguang-L     前端
+#   @kama0808sks    前端
+#   @MrLynn-123     后端 / AI 集成（个人资料名：Akemu）
+#
+# 说明：
+# - 每个模块配置“主责 owner + 备份 owner”，避免 owner 本人提交时无法满足
+#   Code Owner 评审。同一行有多名 owner 时，只需其中一人批准，不代表会签；
+#   需要两人会签的变更（如破坏性迁移）仍须按规范在 PR 中取得明确批准。
+# - AI 辅助开发操作者（Claude Code 等）不是 GitHub 账号，不能作为 CODEOWNERS；
+#   其产出由发起会话的人类开发者提交并承担提交者责任，由模块 owner 评审。
+# - CODEOWNERS 只强制“代码所有者批准”；UI 视觉验收、临床评审、安全审批等
+#   仍按《团队开发规范》的流程执行，不因本文件而省略。
+# - 仓库代码目录尚未最终建立；若实际目录与本文件不一致，须在同一 PR 更新本文件。
+
+# ---------------------------------------------------------------------------
+# 1. 默认：未匹配的文件由技术负责人主责，后端/AI 负责人备份
+# ---------------------------------------------------------------------------
+*                                   @Eason-Chan4 @MrLynn-123
+
+# ---------------------------------------------------------------------------
+# 2. 文档：默认技术负责人主责，后端/AI 负责人备份；模块文档在下方覆盖
+# ---------------------------------------------------------------------------
+*.md                                @Eason-Chan4 @MrLynn-123
+
+# ---------------------------------------------------------------------------
+# 3. 前端：Electron + React + TypeScript
+# ---------------------------------------------------------------------------
+/src/                               @shuguang-L @kama0808sks
+/frontend/                          @shuguang-L @kama0808sks
+/electron/                          @shuguang-L @kama0808sks
+/public/                            @shuguang-L @kama0808sks
+*.tsx                               @shuguang-L @kama0808sks
+*.jsx                               @shuguang-L @kama0808sks
+*.ts                                @shuguang-L @kama0808sks
+*.css                               @shuguang-L @kama0808sks
+*.scss                              @shuguang-L @kama0808sks
+*.html                              @shuguang-L @kama0808sks
+package.json                        @shuguang-L @kama0808sks
+pnpm-lock.yaml                      @shuguang-L @kama0808sks
+pnpm-workspace.yaml                 @shuguang-L @kama0808sks
+tsconfig*.json                      @shuguang-L @kama0808sks
+vite.config.*                       @shuguang-L @kama0808sks
+eslint.config.*                     @shuguang-L @kama0808sks
+.prettierrc*                        @shuguang-L @kama0808sks
+.nvmrc                              @shuguang-L @kama0808sks
+
+# ---------------------------------------------------------------------------
+# 4. 后端与 AI 集成
+# ---------------------------------------------------------------------------
+/backend/                           @MrLynn-123 @Eason-Chan4
+/ai/                                @MrLynn-123 @Eason-Chan4
+*.py                                @MrLynn-123 @Eason-Chan4
+*.sql                               @MrLynn-123 @Eason-Chan4
+requirements*.txt                   @MrLynn-123 @Eason-Chan4
+requirements*.in                    @MrLynn-123 @Eason-Chan4
+alembic.ini                         @MrLynn-123 @Eason-Chan4
+pyproject.toml                      @MrLynn-123 @Eason-Chan4
+
+# ---------------------------------------------------------------------------
+# 5. 测试与验收
+# ---------------------------------------------------------------------------
+/tests/                             @Eason-Chan4 @MrLynn-123
+/e2e/                               @Eason-Chan4 @shuguang-L @kama0808sks
+/test-fixtures/                     @Eason-Chan4 @MrLynn-123
+/fixtures/                          @Eason-Chan4 @MrLynn-123
+playwright.config.*                 @Eason-Chan4 @shuguang-L @kama0808sks
+
+# ---------------------------------------------------------------------------
+# 6. UI 设计系统
+# ---------------------------------------------------------------------------
+# 设计文档由 UI 设计师主责，技术负责人备份。
+/docs/design/                       @crownmoch @Eason-Chan4
+# 设计令牌是例外：只设 UI 设计师一个 owner，确保令牌变更必须经设计师批准；
+# 设计师本人提交令牌变更时，按例外流程由技术负责人处理。
+tokens.css                          @crownmoch
+tokens.json                         @crownmoch
+
+# ---------------------------------------------------------------------------
+# 7. 模块文档
+# ---------------------------------------------------------------------------
+/docs/api/                          @MrLynn-123 @Eason-Chan4
+/docs/environment.md                @MrLynn-123 @Eason-Chan4
+/docs/runbook.md                    @MrLynn-123 @Eason-Chan4
+
+# ---------------------------------------------------------------------------
+# 8. 项目治理、CI、安全与敏感路径
+#    （放在最后，确保覆盖前面的通用规则）
+# ---------------------------------------------------------------------------
+/.github/                           @Eason-Chan4 @MrLynn-123
+/docs/adr/                          @Eason-Chan4 @MrLynn-123
+/docs/security.md                   @Eason-Chan4 @MrLynn-123
+/docs/security/                     @Eason-Chan4 @MrLynn-123
+/docs/development-standards.md      @Eason-Chan4 @MrLynn-123
+/docs/templates/                    @Eason-Chan4 @MrLynn-123
+/scripts/                           @Eason-Chan4 @MrLynn-123
+/config/                            @MrLynn-123 @Eason-Chan4
+/manifests/                         @MrLynn-123 @Eason-Chan4
+migrations/                         @MrLynn-123 @Eason-Chan4
+alembic/                            @MrLynn-123 @Eason-Chan4
