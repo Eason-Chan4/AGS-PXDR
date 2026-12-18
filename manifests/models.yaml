@@ -1,0 +1,90 @@
+# AGS_PXDR 模型与 Adapter 资产清单
+# 依据：docs/development-standards.md 8.5 / 9.5；ADR-0003；ADR-0005
+# 注意：只记录元数据与校验和，不存放权重文件；不得包含密钥、PHI 或真实患者数据。
+# 状态取值：available（已到位并校验）/ pending_author（待作者提供）/
+#          pending_confirm（待确认）/ missing（缺失）/ blocked（阻塞）
+schema_version: "0.2"
+updated_at: "2026-12-18"
+
+# 计划加载方式，待目标机验证。BF16 是底座文件精度，NF4 仅用于运行时加载底座。
+inference:
+  primary_backend: "vllm"
+  fallback_backend: "transformers"
+  quantization:
+    target: "base-model-huatuogpt-vision-7b"
+    library: "bitsandbytes"
+    method: "nf4"
+    bits: 4
+
+assets:
+  - id: base-model-huatuogpt-vision-7b
+    type: base_model
+    name: "HuatuoGPT-Vision-7B-Qwen2.5VL"
+    version: null
+    precision: "BF16"
+    source:
+      kind: null
+      url: null
+      revision: null
+      provided_by: null
+    license:
+      name: null
+      url: null
+      mit_compatible: null
+    checksum:
+      algorithm: "SHA-256"
+      value: null
+      per_file: []
+    size_bytes: null
+    storage:
+      path: null
+      format: null
+    load_policy:
+      trust_remote_code: false
+      no_network: true
+    status: "missing"
+    owner: "AI 集成 / 后端"
+    due_date: "2026-12-20"
+    confirmed_at: null
+    notes: >-
+      分享包 base_model 目录为空（项目计划书 1.4）；需确认 Hugging Face 官方仓库或作者交付来源、revision、
+      license、SHA-256 与到位时间。G1 测试前需完成下载与校验，仅允许 safetensors（ADR-0003）。
+    related_risks: ["PRJ-R-03"]
+
+  - id: adapter-tgst-lora
+    type: adapter
+    name: "TGST LoRA adapter"
+    version: null
+    base_model: "base-model-huatuogpt-vision-7b"
+    lora:
+      rank: 8
+      alpha: 16
+      target_modules: ["q_proj", "v_proj"]
+    source:
+      kind: null
+      url: null
+      revision: null
+    training_version: null
+    training_date: null
+    license:
+      name: null
+      url: null
+      mit_compatible: null
+    checksum:
+      algorithm: "SHA-256"
+      value: null
+    size_bytes: null
+    storage:
+      path: null
+      format: null
+    load_policy:
+      trust_remote_code: false
+      no_network: true
+    status: "pending_confirm"
+    owner: "AI 集成"
+    due_date: "2026-12-31"
+    confirmed_at: null
+    notes: >-
+      参数依据计划书 6.2，待确认是否由作者分享包提供。训练版本/日期、许可证、SHA-256 与放置路径待确认。
+      G1 测试前校验，仅允许 safetensors。二进制不入 Git，按版本目录存放。
+    related_risks: ["PRJ-R-03", "PRJ-R-12"]

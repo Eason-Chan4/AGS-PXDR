@@ -1,0 +1,55 @@
+# AGS_PXDR 结构化模板资产清单
+# 依据：docs/development-standards.md 8.5 / 9.4；ADR-0004；ADR-0005
+# 注意：只记录元数据与校验和；模板变更（含 other 对齐）按数据变更记录管理。
+schema_version: "0.2"
+updated_at: "2026-12-18"
+
+assets:
+  - id: template-lung-structured
+    type: template
+    name: "template.json（肺部结构化模板，包内版本）"
+    source:
+      kind: "author_package"
+      file: "template.json"
+      revision: null
+    versioning_scheme: "MAJOR.MINOR.PATCH"
+    version: null
+    status: "pending_confirm"
+    structure:
+      field_count: 94
+      left_lung_field_count: 47
+      right_lung_field_count: 47
+      hierarchy: "肺 → 左/右肺 → 病灶 → 属性"
+    options:
+      template_contains_other: false
+      vqa_contains_other: true
+      other_alignment: "unaligned"
+      other_enabled: false
+    vqa_coverage:
+      golden_cases_total: 10
+      right_lung_fields_without_vqa: 18
+    validation:
+      json_schema: null
+      path_unique: null
+      options_non_empty: null
+      dependencies_acyclic: null
+    checksum:
+      algorithm: "SHA-256"
+      value: null
+    size_bytes: null
+    storage:
+      path: null
+    license:
+      name: null
+      url: null
+      mit_compatible: null
+    owner: "AI 集成 / 临床顾问"
+    milestones:
+      g1_baseline_due: "2026-12-31"
+      final_confirmation_due: "2027-01-03"
+    confirmed_at: null
+    notes: >-
+      G1 测试前固定包内模板快照并记录版本和 SHA-256。对齐前禁用 other，
+      启用或禁用属于 MAJOR 变更，需临床顾问、AI 集成和测试评审。
+      W4 结束仍未确认时，继续 FRG 和 STC 全模板遍历，仅顺延未覆盖字段验证与最终验收。
+    related_risks: ["PRJ-R-01", "PRJ-R-04"]

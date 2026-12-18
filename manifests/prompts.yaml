@@ -1,0 +1,110 @@
+# AGS_PXDR 提示词资产清单
+# 依据：docs/development-standards.md 8.5 / 9.4；ADR-0004；ADR-0005
+# 现状：提示词内嵌在作者分享包脚本中，无独立 prompt 文件；后续需抽出并版本化。
+# source.checksum 校验来源脚本，资产的 checksum 和 size_bytes 对应抽取后的提示词原文。
+schema_version: "0.2"
+updated_at: "2026-12-18"
+
+assets:
+  - id: prompt-frg
+    type: prompt
+    name: "FRG 肺部报告生成提示词"
+    mode: "FRG"
+    source:
+      kind: "embedded_script"
+      file: "generate_report.py"
+      revision: null
+      checksum:
+        algorithm: "SHA-256"
+        value: null
+    version: null
+    bound_template_id: "template-lung-structured"
+    bound_template_version: null
+    license:
+      name: null
+      url: null
+      mit_compatible: null
+    checksum:
+      algorithm: "SHA-256"
+      value: null
+    size_bytes: null
+    storage:
+      path: null
+    status: "pending_confirm"
+    owner: "AI 集成"
+    milestones:
+      g1_baseline_due: "2026-12-31"
+      final_confirmation_due: "2027-01-03"
+    confirmed_at: null
+    notes: >-
+      需从脚本中抽出为独立版本化文件/常量，并与模板版本建立绑定关系（ADR-0004）。
+    related_risks: ["PRJ-R-01", "PRJ-R-12"]
+
+  - id: prompt-vqa
+    type: prompt
+    name: "VQA 结构化问答提示词"
+    mode: "VQA"
+    source:
+      kind: "embedded_script"
+      file: "generate_vqa.py"
+      revision: null
+      checksum:
+        algorithm: "SHA-256"
+        value: null
+    version: null
+    bound_template_id: "template-lung-structured"
+    bound_template_version: null
+    license:
+      name: null
+      url: null
+      mit_compatible: null
+    checksum:
+      algorithm: "SHA-256"
+      value: null
+    size_bytes: null
+    storage:
+      path: null
+    status: "pending_confirm"
+    owner: "AI 集成"
+    milestones:
+      g1_baseline_due: "2026-12-31"
+      final_confirmation_due: "2027-01-03"
+    confirmed_at: null
+    notes: >-
+      VQA 选项全部含 other，与当前模板选项未对齐（10 例中 18 个右肺字段无 VQA 覆盖）。
+    related_risks: ["PRJ-R-01", "PRJ-R-04"]
+
+  - id: prompt-stc
+    type: prompt
+    name: "STC 结构化模板补全提示词"
+    mode: "STC"
+    source:
+      kind: "embedded_script"
+      file: "generate_vqa.py"
+      revision: null
+      checksum:
+        algorithm: "SHA-256"
+        value: null
+    reuses: ["prompt-vqa"]
+    version: null
+    bound_template_id: "template-lung-structured"
+    bound_template_version: null
+    license:
+      name: null
+      url: null
+      mit_compatible: null
+    checksum:
+      algorithm: "SHA-256"
+      value: null
+    size_bytes: null
+    storage:
+      path: null
+    status: "pending_confirm"
+    owner: "AI 集成"
+    milestones:
+      g1_baseline_due: "2026-12-31"
+      final_confirmation_due: "2027-01-03"
+    confirmed_at: null
+    notes: >-
+      STC 复用 VQA 提示词；复用期间与 prompt-vqa 使用同一来源脚本快照，单独记录模板绑定关系。
+    related_risks: ["PRJ-R-01", "PRJ-R-12"]
