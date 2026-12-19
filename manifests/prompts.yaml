@@ -1,9 +1,16 @@
 # AGS_PXDR 提示词资产清单
-# 依据：docs/development-standards.md 8.5 / 9.4；ADR-0004；ADR-0005
+# 文档编号：AGS-PXDR-MANIFEST-PROMPTS-001
+# 版本：0.2.0（SemVer）
+# 状态：试用（W2）
+# 更新日期：2026-12-19
+# 维护：后端 / AI 集成
+# 适用范围：FRG/VQA/STC 提示词资产元数据
+# 依据：docs/development-standards.md 8.5/9.4/11.4；ADR-0004/0005；项目计划书 1.4/6.2
+# 关联文档：manifests/README.md、manifests/templates.yaml
 # 现状：提示词内嵌在作者分享包脚本中，无独立 prompt 文件；后续需抽出并版本化。
 # source.checksum 校验来源脚本，资产的 checksum 和 size_bytes 对应抽取后的提示词原文。
-schema_version: "0.2"
-updated_at: "2026-12-18"
+schema_version: "0.2.0"
+updated_at: "2026-12-19"
 
 assets:
   - id: prompt-frg

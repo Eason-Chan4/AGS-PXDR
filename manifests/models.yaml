@@ -1,13 +1,21 @@
 # AGS_PXDR 模型与 Adapter 资产清单
-# 依据：docs/development-standards.md 8.5 / 9.5；ADR-0003；ADR-0005
+# 文档编号：AGS-PXDR-MANIFEST-MODELS-001
+# 版本：0.2.0（SemVer）
+# 状态：试用（W2）
+# 更新日期：2026-12-19
+# 维护：后端 / AI 集成
+# 适用范围：底座模型与 adapter 资产元数据
+# 依据：docs/development-standards.md 8.5/9.5/11.4；ADR-0003/0005；项目计划书 1.4/6.2
+# 关联文档：manifests/README.md、manifests/templates.yaml、manifests/prompts.yaml
 # 注意：只记录元数据与校验和，不存放权重文件；不得包含密钥、PHI 或真实患者数据。
 # 状态取值：available（已到位并校验）/ pending_author（待作者提供）/
 #          pending_confirm（待确认）/ missing（缺失）/ blocked（阻塞）
-schema_version: "0.2"
-updated_at: "2026-12-18"
+schema_version: "0.2.0"
+updated_at: "2026-12-19"
 
 # 计划加载方式，待目标机验证。BF16 是底座文件精度，NF4 仅用于运行时加载底座。
 inference:
+  applies_to: ["base-model-huatuogpt-vision-7b", "adapter-tgst-lora"]
   primary_backend: "vllm"
   fallback_backend: "transformers"
   quantization:
