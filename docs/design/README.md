@@ -158,10 +158,10 @@
 | F4 | 关键状态机与业务规则：`草稿 → 已审阅 → 已确认`（锁定）、AI 常驻标识、`空值 ≠ 不存在 ≠ false`、树/报告一致性提示、锁定后只读、加载/进度不重复 | 前端实现；后端/AI 按接口配合 | 实现并测试；PR 附验证证据 | 待开发 |
 | F5 | 可访问性与键盘：焦点顺序、`focus-visible`、图标按钮可访问名称、对比度、`prefers-reduced-motion`、Ctrl/Cmd+S 保存、Ctrl/Cmd+Enter 提交 | 前端实现；UI 设计师复核 | 键盘/读屏/对比度检查记录 | 待开发 |
 | F6 | Handoff 可行性确认：前端在 1 个工作日内确认可实现性；重点是影像 `ViewerCanvas`（Qt+OpenGL）与 React 的边界、树/富文本方案 | 前端负责人 | 在 Figma/issue/PR 回复确认并同步到 handoff | 待确认 |
-| F7 | figwright 读取设计上下文：团队空间链接可用后使用 `get_design_context`、`token_map`、`component_map`、`icon_map`、`design_diff`（只读）；不得修改源稿 | 前端 / Agent 操作 | 读取记录；PR/issue 说明；不覆盖设计稿 | 待 Figma 团队链接补齐 |
+| F7 | figwright 读取设计上下文：使用 `get_design_context`、`token_map`、`component_map`、`icon_map`、`design_diff`（只读）；不得修改源稿 | 前端 / Agent 操作 | 读取记录；PR/issue 说明；不覆盖设计稿 | 待前端开始读取（Figma 链接已补） |
 | F8 | 视觉回归基线：关键页面纳入 Playwright 视觉回归；差异由 UI 设计师确认 | 前端 + 测试；UI 设计师确认 | 回归基线、结果、UI 确认记录 | 待开发 |
 
-**设计侧继续补（非前端）**：Figma 团队链接、Figma Variables、Figma 组件集、1440×900 / 1280×800 设计适配稿、`00 Cover / 04 Prototypes / 05 Handoff / 99 Archive` 页面、`Ready for dev` 标注、figwright 草稿页（`05 Handoff/Drafts`）。
+**设计侧继续补（非前端）**：Figma Variables、Figma 组件集、1440×900 / 1280×800 设计适配稿、`00 Cover / 04 Prototypes / 05 Handoff / 99 Archive` 页面、`Ready for dev` 标注、figwright 草稿页（`05 Handoff/Drafts`）。Figma 团队空间与文件链接已补齐。
 
 **需要组长协调**：Figma 团队空间/套餐能力（Variables、多人协作）、前端负责人确认上述范围与排期；若要求将 F1/F3 的部分工作交给 UI 设计师，请明确边界。
 
