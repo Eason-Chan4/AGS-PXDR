@@ -7,7 +7,8 @@
 | 字段 | 内容 |
 |---|---|
 | 交付 ID | `UI-20261220-01` |
-| Figma 链接 | 待补：当前为设计师本地/草稿文件，迁入团队空间后填写团队内链接 |
+| Figma 链接 | [AGS-PXDR·UI设计稿 v1.0](https://www.figma.com/design/2K70H6oDKXlawwf0BV6ADR/AGS-PXDR%C2%B7UI%E8%AE%BE%E8%AE%A1%E7%A8%BF-v1.0)（组长团队 `kingstong1227's team` / `Team folder`） |
+| 团队文件夹 | [Team folder](https://www.figma.com/files/team/1697956129978189987/folder/680804502) |
 | Frame / 页面 | 10 个页面 / 13 个画板，清单见 [README §2](./README.md#2-figma-文件结构) |
 | Figma 版本 | v1.0（2026-12-18） |
 | 设计师 / 日期 | UI 设计师（@crownmoch）/ 2026-12-20 |

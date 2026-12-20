@@ -35,7 +35,8 @@
 |---|---|
 | 设计文件 | `AGS-PXDR·UI设计稿 v1.0` |
 | 版本 | v1.0（2026-12-18） |
-| Figma 链接 | 待补：当前为设计师本地/草稿文件，迁入团队空间后填写团队内可访问链接 |
+| Figma 链接 | [AGS-PXDR·UI设计稿 v1.0](https://www.figma.com/design/2K70H6oDKXlawwf0BV6ADR/AGS-PXDR%C2%B7UI%E8%AE%BE%E8%AE%A1%E7%A8%BF-v1.0)（已迁入组长团队空间 `kingstong1227's team` / `Team folder`） |
+| 团队文件夹 | [Team folder](https://www.figma.com/files/team/1697956129978189987/folder/680804502) |
 | 本地交付副本 | `AGS-PXDR·UI设计稿 v1.0.fig` |
 | 设计范围 | 10 页面 / 13 画板；主稿 1920×1080 |
 | 设计负责人 | UI 设计师（@crownmoch） |
@@ -126,13 +127,13 @@
 
 | 项 | 状态 |
 |---|---|
-| UI v1.0 设计稿（10 页 / 13 画板 / 1920×1080） | 已完成，设计师本地交付副本；Figma 团队空间链接待补 |
+| UI v1.0 设计稿（10 页 / 13 画板 / 1920×1080） | 已完成并迁入组长团队空间；文件链接见 §1 |
 | 业务模块页拆分与命名 | 已完成（按 2026-12-18 反馈） |
 | 设计令牌口径 | 已建立文档，见 [design-tokens.md](./design-tokens.md) |
 | Figma Variables 与 `tokens.css` / `tokens.json` | 待补：随团队空间建立 Variables 后导出并提交 |
 | Figma 组件集（Component Set）与变体 | 待补：当前以视觉规范页表达；组件映射见 [component-map.md](./component-map.md) |
 | 1440×900 / 1280×800 适配与截图 | 待补 |
-| `Ready for dev` 标注、Figma 团队链接 | 待补 |
+| `Ready for dev` 标注 | 待补（团队空间与文件链接已补齐） |
 | 00 Cover / 04 Prototypes / 05 Handoff / 99 Archive 页面 | 尚未建立，后续按需补 |
 | figwright 写入草稿页 | 待 05 Handoff/Drafts 页面建立后开放；当前仅只读 |
 
