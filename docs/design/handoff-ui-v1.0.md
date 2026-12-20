@@ -78,8 +78,11 @@
 
 ## 8. 前端确认
 
+> 具体前端协作事项见 [README §8 前端协作工作内容](./README.md#8-前端协作工作内容)。
+
 - [ ] 可实现性确认（前端 1 个工作日内）
-- 疑问/风险：Figma Variables 与组件集尚未建立（当前以规范文档与视觉页为准）；三档分辨率待补；`ViewerCanvas` 为 Qt+OpenGL 封装，需确认与 React 的边界。
+- 需前端确认/实施：设计令牌落地（F1）、组件映射与实现（F2）、响应式实现与三档验证（F3）、状态机与业务规则（F4）、可访问性（F5）、Handoff 可行性确认（F6）、figwright 只读读取（F7）、视觉回归基线（F8）。
+- 疑问/风险：Figma Variables 与组件集尚未建立（当前以规范文档与视觉页为准）；三档分辨率设计适配稿待补；`ViewerCanvas` 为 Qt+OpenGL 封装，需确认与 React 的边界。
 - 预计分支/PR：`feat/ui-<module>-<short-desc>`（按模块拆）。
 
 ## 9. UI 评审

@@ -26,7 +26,8 @@
 5. 版本与变更
 6. 当前状态与待办
 7. 权限、隐私与安全
-8. 参考
+8. 前端协作工作内容
+9. 参考
 
 ## 1. 设计事实来源与版本
 
@@ -144,7 +145,26 @@
 - 文档、PR、issue 中不得出现密钥、令牌、密码、真实患者影像。
 - figwright 的读写边界见 [figwright-troubleshooting.md](./figwright-troubleshooting.md)；Agent 不得修改源稿、组件库或删除节点。
 
-## 8. 参考
+## 8. 前端协作工作内容
+
+> 本节对应 2026-12-20 组长 PR 评审意见“需明确前端开发人员协作的工作内容”。分工边界：UI 负责视觉/交互规范与设计验收；前端负责实现与验证；后端/AI 负责接口与模型；组长/项目经理协调排期与团队空间能力。
+
+| # | 工作内容 | 负责人 | 交付物 / 完成标准 | 当前状态 |
+|---|---|---|---|---|
+| F1 | 设计令牌落地：按 [design-tokens.md](./design-tokens.md)（Figma Variables 建立后导出）维护 `src/styles/tokens.css` 与 `tokens.json`；组件不得硬编码颜色、字号/间距魔法值 | 前端接入；令牌文件 Owner 为 UI 设计师（CODEOWNERS） | `tokens.css` / `tokens.json` 入库且与令牌表一致；组件只引用令牌；PR 附检查 | 待前端确认/落地 |
+| F2 | 组件映射确认与实现：按 [component-map.md](./component-map.md) 实现 React 18 + TypeScript + Ant Design 5 基础/业务组件及全部状态；组件名或 API 变化同步改映射表 | 前端实现；UI 设计师评审 | 组件实现 + 默认/悬停/聚焦/禁用/加载/错误/空态；映射表更新 | 待前端确认 |
+| F3 | 响应式实现与验证：1920×1080、1440×900、1280×800；1280 宽不得横向滚动；Electron 窗口缩放稳定 | 前端实现；UI 设计师提供适配规范并验收 | 三档截图、视觉回归结果、无横向滚动 | 前端实现待开始；三档设计适配稿待补 |
+| F4 | 关键状态机与业务规则：`草稿 → 已审阅 → 已确认`（锁定）、AI 常驻标识、`空值 ≠ 不存在 ≠ false`、树/报告一致性提示、锁定后只读、加载/进度不重复 | 前端实现；后端/AI 按接口配合 | 实现并测试；PR 附验证证据 | 待开发 |
+| F5 | 可访问性与键盘：焦点顺序、`focus-visible`、图标按钮可访问名称、对比度、`prefers-reduced-motion`、Ctrl/Cmd+S 保存、Ctrl/Cmd+Enter 提交 | 前端实现；UI 设计师复核 | 键盘/读屏/对比度检查记录 | 待开发 |
+| F6 | Handoff 可行性确认：前端在 1 个工作日内确认可实现性；重点是影像 `ViewerCanvas`（Qt+OpenGL）与 React 的边界、树/富文本方案 | 前端负责人 | 在 Figma/issue/PR 回复确认并同步到 handoff | 待确认 |
+| F7 | figwright 读取设计上下文：团队空间链接可用后使用 `get_design_context`、`token_map`、`component_map`、`icon_map`、`design_diff`（只读）；不得修改源稿 | 前端 / Agent 操作 | 读取记录；PR/issue 说明；不覆盖设计稿 | 待 Figma 团队链接补齐 |
+| F8 | 视觉回归基线：关键页面纳入 Playwright 视觉回归；差异由 UI 设计师确认 | 前端 + 测试；UI 设计师确认 | 回归基线、结果、UI 确认记录 | 待开发 |
+
+**设计侧继续补（非前端）**：Figma 团队链接、Figma Variables、Figma 组件集、1440×900 / 1280×800 设计适配稿、`00 Cover / 04 Prototypes / 05 Handoff / 99 Archive` 页面、`Ready for dev` 标注、figwright 草稿页（`05 Handoff/Drafts`）。
+
+**需要组长协调**：Figma 团队空间/套餐能力（Variables、多人协作）、前端负责人确认上述范围与排期；若要求将 F1/F3 的部分工作交给 UI 设计师，请明确边界。
+
+## 9. 参考
 
 - [`docs/development-standards.md`](../development-standards.md) §3.3–3.8、§11.2、§11.4
 - [`docs/adr/0002-application-tech-stack.md`](../adr/0002-application-tech-stack.md)
