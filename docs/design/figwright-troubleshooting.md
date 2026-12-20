@@ -67,7 +67,7 @@ figwright 是本地 MCP 服务器 + Figma 插件的桥接工具，用于让 Agen
 | 读到错误文件 | 是否执行 `use_file`；是否有多个 Figma 文件打开 | 执行 `list_files`，用 `use_file` 明确目标文件；一次只开一个文件 |
 | 写入被拒绝/超时 | 是否在允许的草稿页；是否与设计师并发编辑；文件是否过大 | 停止写入；由设计师在 Figma 检查当前页与编辑状态；只读操作改为导出/截图 |
 | 插件不在菜单中 | 是否已通过 `Import plugin from manifest…` 导入；Figma 是否为桌面端 | 重新导入 manifest；确认不是浏览器端受限环境 |
-| 工具读取不到令牌/组件 | UI v1.0 尚未建立 Figma Variables 与组件集；当前为 SVG 导入稿 | 以 [design-tokens.md](./design-tokens.md)、[component-map.md](./component-map.md) 为准；后续在团队空间建 Variables/组件集 |
+| 工具读取不到令牌/组件 | 本项目采用单文件 + 文档规范，不建 Figma Team library/组件库；UI v1.0 当前为 SVG 导入稿 | 以 [design-tokens.md](./design-tokens.md)、[component-map.md](./component-map.md) 为准；组件/色板在设计文件内直接查看，不要求额外 Team library |
 | 读取到“虚线弧/圆环不对” | Figma 对 `stroke-dasharray` 圆形弧的导入与浏览器不同（会把弧拆成多段） | 该问题已通过改用显式 SVG `path` 圆弧修复；设计要求见 [component-map.md](./component-map.md) §5 |
 
 ## 5. 版本与故障记录

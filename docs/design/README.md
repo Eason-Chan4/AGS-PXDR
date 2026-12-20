@@ -70,6 +70,8 @@
 - 图标：`Icon/<名称>/Default`。
 - 设计令牌：分层小写，如 `color/brand/primary`、`space/4`、`radius/md`。
 
+**单文件原则（2026-12-20 组长确认）**：本项目只维护这一份 Figma 设计文件；组件、样式与令牌直接在该文件（`设计系统/组件与令牌` 页及各模块页）中查看，另以本目录文档作为规范。**不建立独立的 Figma Team library / 组件库**。
+
 **与规范模板的差异记录**（§3.3 允许按实际调整但须在本 README 记录）：
 
 - 本版按组长的业务模块页要求组织，未采用 `00 Cover / 01 Foundations / 02 Components / 03 Screens / 04 Prototypes / 05 Handoff / 99 Archive` 的页面模板。
@@ -118,8 +120,10 @@
 | v1.0 | 2026-12-18 | 首版 UI 交付：10 页面 / 13 画板 | 按业务模块拆页；工作台 4 状态同页；加载/进度指示去重；页面与 Frame 按 `模块/页面/状态` 命名 |
 | docs v1.0.0 | 2026-12-20 | 建立 `docs/design/` 文档体系 | 随 UI v1.0 提交评审 |
 
+2026-12-20 组长评审补充：本项目只维护单份设计文件，组件/令牌直接在设计文件与文档规范中查看，**不建 Figma Team library / 组件库**；并在本 README §8 明确前端协作工作内容。
+
 - 设计稿变更：设计师先更新 Figma 版本与 `docs/design/`，再由前端按 `design_diff` 评估影响、新建 PR 与 UI 评审（§3.7）。
-- 令牌变更：Figma Variables、代码令牌、组件与视觉基线在同一变更中同步；UI 设计师批准基线。
+- 令牌变更：设计文件令牌页、本目录令牌表、代码令牌、组件与视觉基线在同一变更中同步；UI 设计师批准基线。
 - 组件/图标新增或废弃：同步更新 [component-map.md](./component-map.md)、[icon-map.md](./icon-map.md)，并在 Figma 中标注。
 - 已交付 Frame 不直接覆盖；需修改时新增版本并保留历史。
 
@@ -130,8 +134,8 @@
 | UI v1.0 设计稿（10 页 / 13 画板 / 1920×1080） | 已完成并迁入组长团队空间；文件链接见 §1 |
 | 业务模块页拆分与命名 | 已完成（按 2026-12-18 反馈） |
 | 设计令牌口径 | 已建立文档，见 [design-tokens.md](./design-tokens.md) |
-| Figma Variables 与 `tokens.css` / `tokens.json` | 待补：随团队空间建立 Variables 后导出并提交 |
-| Figma 组件集（Component Set）与变体 | 待补：当前以视觉规范页表达；组件映射见 [component-map.md](./component-map.md) |
+| 组件与令牌规范（单文件） | 已提供：设计文件 `设计系统/组件与令牌` 页 + 本目录文档；**不建独立 Figma Team library / 组件库** |
+| `tokens.css` / `tokens.json` | 待补：前端按 [design-tokens.md](./design-tokens.md) 落地；不依赖 Figma Variables / Team library |
 | 1440×900 / 1280×800 适配与截图 | 待补 |
 | `Ready for dev` 标注 | 待补（团队空间与文件链接已补齐） |
 | 00 Cover / 04 Prototypes / 05 Handoff / 99 Archive 页面 | 尚未建立，后续按需补 |
@@ -144,7 +148,7 @@
 - Figma 文件进入团队空间后按最小权限分配；不得开启公开链接；外部协作者须经项目经理批准。
 - 设计稿、截图、导出物不得含 PHI；演示影像使用合成/脱敏数据。
 - 文档、PR、issue 中不得出现密钥、令牌、密码、真实患者影像。
-- figwright 的读写边界见 [figwright-troubleshooting.md](./figwright-troubleshooting.md)；Agent 不得修改源稿、组件库或删除节点。
+- figwright 的读写边界见 [figwright-troubleshooting.md](./figwright-troubleshooting.md)；Agent 不得修改源稿、建立独立组件库或删除节点。
 
 ## 8. 前端协作工作内容
 
@@ -152,7 +156,7 @@
 
 | # | 工作内容 | 负责人 | 交付物 / 完成标准 | 当前状态 |
 |---|---|---|---|---|
-| F1 | 设计令牌落地：按 [design-tokens.md](./design-tokens.md)（Figma Variables 建立后导出）维护 `src/styles/tokens.css` 与 `tokens.json`；组件不得硬编码颜色、字号/间距魔法值 | 前端接入；令牌文件 Owner 为 UI 设计师（CODEOWNERS） | `tokens.css` / `tokens.json` 入库且与令牌表一致；组件只引用令牌；PR 附检查 | 待前端确认/落地 |
+| F1 | 设计令牌落地：按 [design-tokens.md](./design-tokens.md)（本版以单文件设计稿 + 文档规范为准，不建 Figma Variables / Team library）维护 `src/styles/tokens.css` 与 `tokens.json`；组件不得硬编码颜色、字号/间距魔法值 | 前端接入；令牌文件 Owner 为 UI 设计师（CODEOWNERS） | `tokens.css` / `tokens.json` 入库且与令牌表一致；组件只引用令牌；PR 附检查 | 待前端确认/落地 |
 | F2 | 组件映射确认与实现：按 [component-map.md](./component-map.md) 实现 React 18 + TypeScript + Ant Design 5 基础/业务组件及全部状态；组件名或 API 变化同步改映射表 | 前端实现；UI 设计师评审 | 组件实现 + 默认/悬停/聚焦/禁用/加载/错误/空态；映射表更新 | 待前端确认 |
 | F3 | 响应式实现与验证：1920×1080、1440×900、1280×800；1280 宽不得横向滚动；Electron 窗口缩放稳定 | 前端实现；UI 设计师提供适配规范并验收 | 三档截图、视觉回归结果、无横向滚动 | 前端实现待开始；三档设计适配稿待补 |
 | F4 | 关键状态机与业务规则：`草稿 → 已审阅 → 已确认`（锁定）、AI 常驻标识、`空值 ≠ 不存在 ≠ false`、树/报告一致性提示、锁定后只读、加载/进度不重复 | 前端实现；后端/AI 按接口配合 | 实现并测试；PR 附验证证据 | 待开发 |
@@ -161,9 +165,9 @@
 | F7 | figwright 读取设计上下文：使用 `get_design_context`、`token_map`、`component_map`、`icon_map`、`design_diff`（只读）；不得修改源稿 | 前端 / Agent 操作 | 读取记录；PR/issue 说明；不覆盖设计稿 | 待前端开始读取（Figma 链接已补） |
 | F8 | 视觉回归基线：关键页面纳入 Playwright 视觉回归；差异由 UI 设计师确认 | 前端 + 测试；UI 设计师确认 | 回归基线、结果、UI 确认记录 | 待开发 |
 
-**设计侧继续补（非前端）**：Figma Variables、Figma 组件集、1440×900 / 1280×800 设计适配稿、`00 Cover / 04 Prototypes / 05 Handoff / 99 Archive` 页面、`Ready for dev` 标注、figwright 草稿页（`05 Handoff/Drafts`）。Figma 团队空间与文件链接已补齐。
+**设计侧继续补（非前端）**：1440×900 / 1280×800 设计适配稿、`00 Cover / 04 Prototypes / 05 Handoff / 99 Archive` 页面、`Ready for dev` 标注、figwright 草稿页（`05 Handoff/Drafts`）。Figma 团队空间与文件链接已补齐；**不建独立 Figma Team library / 组件库**。
 
-**需要组长协调**：Figma 团队空间/套餐能力（Variables、多人协作）、前端负责人确认上述范围与排期；若要求将 F1/F3 的部分工作交给 UI 设计师，请明确边界。
+**需要组长协调**：确认前端负责人与排期；若后续方案变更为需要独立组件库或 Figma Variables，另行评审。
 
 ## 9. 参考
 

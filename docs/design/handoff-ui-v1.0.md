@@ -45,7 +45,7 @@
 
 ## 4. 设计令牌与组件
 
-- 新增/变更令牌（Figma Variables → 代码变量）：见 [design-tokens.md](./design-tokens.md)；**Figma Variables 与 `tokens.css` / `tokens.json` 待建立/导出**。
+- 新增/变更令牌（设计文件 → 代码变量）：见 [design-tokens.md](./design-tokens.md)；**`tokens.css` / `tokens.json` 由前端按本表落地**。本项目单文件方案，不建 Figma Team library / 组件库；Figma Variables 不作本版要求。
 - 使用/新增组件：见 [component-map.md](./component-map.md)；首版新增/明确的组件包括 `Loader/Ring`、`Status/Chip`、`AI/Badge`、`Report/MoreMenu`、`Imaging/ViewSourceSwitch` 等。
 - 组件映射（Figma → 代码）：见 [component-map.md](./component-map.md)（代码组件名为建议名，前端确认后同步）。
 - 是否需要新增组件/评审：当前需求已覆盖；前端若需拆分组件，请在实现 PR 中更新映射表并请求 UI 评审。
@@ -83,7 +83,7 @@
 
 - [ ] 可实现性确认（前端 1 个工作日内）
 - 需前端确认/实施：设计令牌落地（F1）、组件映射与实现（F2）、响应式实现与三档验证（F3）、状态机与业务规则（F4）、可访问性（F5）、Handoff 可行性确认（F6）、figwright 只读读取（F7）、视觉回归基线（F8）。
-- 疑问/风险：Figma Variables 与组件集尚未建立（当前以规范文档与视觉页为准）；三档分辨率设计适配稿待补；`ViewerCanvas` 为 Qt+OpenGL 封装，需确认与 React 的边界。
+- 疑问/风险：本项目采用单文件设计稿 + 文档规范，不建独立 Figma Team library / 组件库；组件与令牌直接在设计文件与 `docs/design/` 查看。三档分辨率设计适配稿待补；`ViewerCanvas` 为 Qt+OpenGL 封装，需确认与 React 的边界。
 - 预计分支/PR：`feat/ui-<module>-<short-desc>`（按模块拆）。
 
 ## 9. UI 评审

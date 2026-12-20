@@ -4,7 +4,7 @@
 |---|---|
 | 文档编号 | AGS-PXDR-DESIGN-002 |
 | 版本 | 1.0.0 |
-| 状态 | 首版（随 UI v1.0；Figma Variables 建库待补） |
+| 状态 | 首版（随 UI v1.0；单文件 + 本表口径，不建 Figma Team library） |
 | 更新日期 | 2026-12-20 |
 | 适用范围 | AGS_PXDR 桌面端 UI 的颜色、字体、间距、圆角、阴影与渐变令牌 |
 | 维护 / Owner | UI 设计师（@crownmoch） |
@@ -15,7 +15,7 @@
 
 本表是 UI v1.0 的设计令牌口径与 CSS 变量建议映射。设计稿中的色板、字号、间距、圆角、阴影以 `设计系统/组件与令牌` 页为准；前端只能引用令牌，不得硬编码十六进制色值或魔法 `px`。
 
-**当前状态**：UI v1.0 以 SVG 导入的静态设计稿交付，尚未建立 Figma Variables；代码侧 `src/styles/tokens.css` / `tokens.json` 由前端在团队空间建立 Variables 后从本表导出。建立前本表为唯一取值基准。
+**当前状态**：UI v1.0 以 SVG 导入的静态设计稿交付。本项目只维护一份 Figma 设计文件，组件与色板可在 `设计系统/组件与令牌` 页直接查看；规范取值以本表与 [component-map.md](./component-map.md) 为准。**按 2026-12-20 组长意见，不建立独立的 Figma Team library / 组件库；Figma Variables 不作本版要求**。代码侧 `src/styles/tokens.css` / `tokens.json` 由前端按本表落地。
 
 ## 目录
 
@@ -95,7 +95,7 @@
 | Error | `color/status/error` |
 | Info | `color/status/info` |
 
-> Figma Variables 建库时统一使用左列「规范令牌」；组件页短名只作为色板示意。
+> 本版以左列「规范令牌」为代码与文档口径；组件页短名只作为色板示意。若后续评审决定引入 Figma Variables，直接沿用左列规范令牌。
 
 ## 3. 字体与排版令牌
 
@@ -171,14 +171,14 @@
 | `gradient/button` | `linear-gradient(135deg,#3E9086,#79C9BE)` | `--gradient-button` | 主按钮/Logo |
 | `gradient/progress` | `linear-gradient(90deg,#7FCFC4,#9FD3E8)` | `--gradient-progress` | 进度条填充 |
 
-> 组件级的局部圆角（按钮/输入 10–12、标签 13、弹窗/卡片 16–28）在首版中直接写在组件内；建立 Figma Variables 时按 `radius/*` 归并，若需要保留新档位须先在此登记。
+> 组件级的局部圆角（按钮/输入 10–12、标签 13、弹窗/卡片 16–28）在首版中直接写在组件内；后续如引入 Figma Variables，按 `radius/*` 归并；如需要保留新档位，须先在此登记。
 
 ## 6. 使用与变更规则
 
 - 颜色只能引用令牌；状态色必须同时配文字或图标（不能只靠颜色）。
 - 状态文字使用 `*-deep` 令牌以保证浅色底上的对比度；禁用/占位使用 `color/text/faint`，不得用于必须理解的临床信息。
 - 字号不得小于 micro（9.5px）承载关键信息；报告正文为英文，英文标签使用大写与 `font/tracking/label`。
-- 新增/修改令牌：UI 设计师在 Figma Variables 中变更 → 更新本文件与 [组件映射](./component-map.md) → 同一 PR 更新 `src/styles/tokens.css` / `tokens.json` 与视觉基线（开发规范 §3.5、§3.7）。
+- 新增/修改令牌：UI 设计师更新设计文件与令牌页 → 更新本文件与 [组件映射](./component-map.md) → 同一 PR 更新 `src/styles/tokens.css` / `tokens.json` 与视觉基线（开发规范 §3.5、§3.7）。本项目不建独立 Figma Team library。
 - 禁止“近似色”“近似字号”替代；缺少令牌时先申请，不得自创。
 - 令牌不得包含 PHI、患者信息或密钥；演示数据使用合成/脱敏数据。
 
